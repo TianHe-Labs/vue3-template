@@ -50,24 +50,20 @@ jobs:
       - name: Build app
         run: pnpm run build
 
-      - name: Login to ghcr
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Lowercase the repo name
         run: echo "IMAGE=${GITHUB_REPOSITORY,,}" >>${GITHUB_ENV}
 
-      - name: Build docker and push
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          file: Lite.Dockerfile
-          push: true
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE }}:latest
+      # - name: Login to ghcr
+      #   uses: docker/login-action@v3
+      #   with:
+      #     registry: ${{ env.REGISTRY }}
+      #     username: ${{ github.actor }}
+      #     password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Deploy to Coolify
-        run: |
-          curl --request GET '${{ secrets.COOLIFY_WEBHOOK }}' --header  'Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}'
+      # - name: Build docker and push
+      #   uses: docker/build-push-action@v5
+      #   with:
+      #     context: .
+      #     file: Lite.Dockerfile
+      #     push: true
+      #     tags: ${{ env.REGISTRY }}/${{ env.IMAGE }}:latest
